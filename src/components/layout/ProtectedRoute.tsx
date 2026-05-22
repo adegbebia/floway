@@ -31,6 +31,7 @@ const getDefaultRouteForRole = (role: string): string => {
     case ROLES.MANAGER:
       return ROUTES.MANAGER_DASHBOARD;
     case ROLES.ENTERPRISE:
+      return ROUTES.ENTERPRISE_DASHBOARD;
     case ROLES.USER:
     default:
       return ROUTES.DASHBOARD;

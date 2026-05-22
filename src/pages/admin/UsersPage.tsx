@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import {
   Box,
   Card,
-  CardContent,
   Typography,
   Table,
   TableBody,
@@ -14,7 +13,14 @@ import {
   TextField,
   MenuItem,
   Button,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  IconButton,
+  InputAdornment,
 } from '@mui/material';
+import { Add, Visibility, VisibilityOff } from '@mui/icons-material';
 import { adminService } from '@/services';
 import { Loading, EmptyState, useSnackbar } from '@/components/common';
 import type { User } from '@/types';
@@ -33,6 +39,16 @@ export const UsersPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [formData, setFormData] = useState({
+    email: '',
+    password: '',
+    firstName: '',
+    lastName: '',
+    role: 'user',
+    companyName: '',
+  });
 
   const loadUsers = async () => {
     try {
@@ -61,16 +77,31 @@ export const UsersPage = () => {
     }
   };
 
-  const getRoleLabel = (role: string) => {
-    return roles.find((r) => r.value === role)?.label || role;
+  const handleCreateUser = async () => {
+    try {
+      await adminService.createUser(formData);
+      showSnackbar('Utilisateur créé avec succès', 'success');
+      setDialogOpen(false);
+      setFormData({ email: '', password: '', firstName: '', lastName: '', role: 'user', companyName: '' });
+      loadUsers();
+    } catch (error) {
+      showSnackbar(error instanceof Error ? error.message : 'Erreur', 'error');
+    }
   };
 
   return (
     <Box>
-      <Typography variant="h4" gutterBottom>Gestion des utilisateurs</Typography>
-      <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
-        Gérez les rôles et permissions des utilisateurs
-      </Typography>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+        <Box>
+          <Typography variant="h4">Gestion des utilisateurs</Typography>
+          <Typography variant="body1" color="text.secondary">
+            Gérez les rôles et permissions des utilisateurs
+          </Typography>
+        </Box>
+        <Button variant="contained" startIcon={<Add />} onClick={() => setDialogOpen(true)}>
+          Nouvel utilisateur
+        </Button>
+      </Box>
 
       <Loading isLoading={isLoading} error={null}>
         {users.length === 0 ? (
@@ -87,7 +118,7 @@ export const UsersPage = () => {
                     <TableCell>Email</TableCell>
                     <TableCell>Entreprise</TableCell>
                     <TableCell>Rôle</TableCell>
-                    <TableCell>Statut KYC</TableCell>
+                    <TableCell>Date de création</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -114,19 +145,7 @@ export const UsersPage = () => {
                         </TextField>
                       </TableCell>
                       <TableCell>
-                        <Typography
-                          sx={{
-                            color:
-                              user.kycStatus === 'approved'
-                                ? 'success.main'
-                                : user.kycStatus === 'rejected'
-                                ? 'error.main'
-                                : 'warning.main',
-                            fontWeight: 600,
-                          }}
-                        >
-                          {user.kycStatus ? user.kycStatus.charAt(0).toUpperCase() + user.kycStatus.slice(1) : '-'}
-                        </Typography>
+                        {user.createdAt ? new Date(user.createdAt).toLocaleDateString('fr-FR') : '-'}
                       </TableCell>
                     </TableRow>
                   ))}
@@ -145,6 +164,84 @@ export const UsersPage = () => {
           </Card>
         )}
       </Loading>
+
+      <Dialog open={dialogOpen} onClose={() => setDialogOpen(false)} maxWidth="sm" fullWidth>
+        <DialogTitle>Créer un nouvel utilisateur</DialogTitle>
+        <DialogContent>
+          <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2, mt: 2 }}>
+            <TextField
+              label="Prénom"
+              value={formData.firstName}
+              onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+              fullWidth
+            />
+            <TextField
+              label="Nom"
+              value={formData.lastName}
+              onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+              fullWidth
+            />
+          </Box>
+          <TextField
+            label="Email"
+            type="email"
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            fullWidth
+            sx={{ mt: 2 }}
+          />
+          <TextField
+            label="Mot de passe"
+            type={showPassword ? 'text' : 'password'}
+            value={formData.password}
+            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+            fullWidth
+            sx={{ mt: 2 }}
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton onClick={() => setShowPassword(!showPassword)}>
+                    {showPassword ? <VisibilityOff /> : <Visibility />}
+                  </IconButton>
+                </InputAdornment>
+              ),
+            }}
+          />
+          <TextField
+            select
+            label="Rôle"
+            value={formData.role}
+            onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+            fullWidth
+            sx={{ mt: 2 }}
+          >
+            {roles.map((role) => (
+              <MenuItem key={role.value} value={role.value}>
+                {role.label}
+              </MenuItem>
+            ))}
+          </TextField>
+          {formData.role === 'enterprise' && (
+            <TextField
+              label="Nom de l'entreprise"
+              value={formData.companyName}
+              onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
+              fullWidth
+              sx={{ mt: 2 }}
+            />
+          )}
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setDialogOpen(false)}>Annuler</Button>
+          <Button 
+            onClick={handleCreateUser} 
+            variant="contained" 
+            disabled={!formData.email || !formData.password || !formData.firstName}
+          >
+            Créer
+          </Button>
+        </DialogActions>
+      </Dialog>
 
       <SnackbarComponent />
     </Box>

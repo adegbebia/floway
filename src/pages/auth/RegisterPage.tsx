@@ -2,8 +2,6 @@ import { useState } from 'react';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import {
   Box,
-  Card,
-  CardContent,
   TextField,
   Button,
   Typography,
@@ -18,7 +16,18 @@ import {
   Step,
   StepLabel,
 } from '@mui/material';
-import { Visibility, VisibilityOff, DirectionsCar, Email, Lock, Person, Business, Toll } from '@mui/icons-material';
+import { 
+  Visibility, 
+  VisibilityOff, 
+  DirectionsCar, 
+  Email, 
+  Lock, 
+  Person, 
+  Business, 
+  Toll,
+  SupervisedUserCircle,
+  AdminPanelSettings
+} from '@mui/icons-material';
 import { useAppDispatch, useAppSelector } from '@/hooks/useStore';
 import { register, clearError } from '@/store/slices/authSlice';
 import { ROUTES } from '@/config/constants';
@@ -86,6 +95,7 @@ export const RegisterPage = () => {
     }
   };
 
+
   const handleCloseError = () => {
     dispatch(clearError());
   };
@@ -101,7 +111,7 @@ export const RegisterPage = () => {
           flexDirection: 'column',
           justifyContent: 'center',
           alignItems: 'center',
-          background: `linear-gradient(rgba(10, 25, 47, 0.7), rgba(10, 25, 47, 0.85)), url('https://images.unsplash.com/photo-1548340748-6d2b7d7da280?w=1920&q=80')`,
+          background: `linear-gradient(rgba(10, 25, 47, 0.7), rgba(10, 25, 47, 0.85)), url('https://upload.wikimedia.org/wikipedia/commons/e/e0/P%C3%A9age_autoroute_Maroc.jpg')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           p: 6,
@@ -380,7 +390,7 @@ export const RegisterPage = () => {
                     mb: 2,
                   }}
                 >
-                  <Person sx={{ fontSize: 40, color: '#2e7d32' }} />
+                  {tab === 0 ? <Person sx={{ fontSize: 40, color: '#2e7d32' }} /> : <Business sx={{ fontSize: 40, color: '#2e7d32' }} />}
                 </Box>
                 <Typography variant="h6" gutterBottom sx={{ fontWeight: 700 }}>
                   Prêt à créer votre compte

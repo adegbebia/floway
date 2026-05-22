@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import { authService, mockAuthService } from '@/services';
+import { authService } from '@/services';
+import { TOKEN_KEYS } from '@/config/constants';
 import type { User, LoginRequest, RegisterRequest } from '@/types';
 
 interface AuthState {
@@ -11,7 +12,7 @@ interface AuthState {
 
 const initialState: AuthState = {
   user: null,
-  isAuthenticated: mockAuthService.isAuthenticated(),
+  isAuthenticated: authService.isAuthenticated(),
   isLoading: false,
   error: null,
 };
@@ -99,8 +100,19 @@ const authSlice = createSlice({
         state.user = null;
         state.isAuthenticated = false;
       })
+      .addCase(fetchProfile.pending, (state) => {
+        state.isLoading = true;
+      })
       .addCase(fetchProfile.fulfilled, (state, action) => {
+        state.isLoading = false;
         state.user = action.payload;
+        state.isAuthenticated = true;
+      })
+      .addCase(fetchProfile.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isAuthenticated = false;
+        state.user = null;
+        localStorage.removeItem(TOKEN_KEYS.accessToken);
       });
   },
 });

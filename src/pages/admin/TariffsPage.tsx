@@ -27,10 +27,14 @@ import { Loading, EmptyState, useSnackbar } from '@/components/common';
 const formatCurrency = (amount: number) => `${amount.toFixed(2)} FCFA`;
 
 const vehicleTypes = [
-  { value: 'car', label: 'Voiture' },
-  { value: 'truck', label: 'Camion' },
-  { value: 'motorcycle', label: 'Moto' },
-  { value: 'bus', label: 'Bus' },
+  { value: 'light', label: 'Véhicules légers' },
+  { value: 'minibus', label: 'Minibus (9 à 15 places)' },
+  { value: 'bus', label: 'Autocars et Bus' },
+  { value: 'truck_2', label: 'Poids lourds à 2 essieux' },
+  { value: 'truck_3', label: 'Poids lourds à 3 essieux' },
+  { value: 'truck_4_5', label: 'Poids lourds à 4 ou 5 essieux' },
+  { value: 'truck_6_7', label: 'Poids lourds à 6 ou 7 essieux' },
+  { value: 'truck_8_plus', label: 'Poids lourds à 8 essieux et plus' },
 ];
 
 export const TariffsPage = () => {
@@ -43,7 +47,7 @@ export const TariffsPage = () => {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [selectedTariff, setSelectedTariff] = useState<string | null>(null);
   const [formData, setFormData] = useState({
-    vehicleType: 'car',
+    vehicleType: 'light',
     amount: '',
     validFrom: '',
   });
@@ -58,11 +62,11 @@ export const TariffsPage = () => {
       setFormData({
         vehicleType: tariff.vehicleType,
         amount: tariff.amount.toString(),
-        validFrom: tariff.validFrom.split('T')[0],
+        validFrom: tariff.validFrom ? tariff.validFrom.split('T')[0] : new Date().toISOString().split('T')[0],
       });
     } else {
       setSelectedTariff(null);
-      setFormData({ vehicleType: 'car', amount: '', validFrom: new Date().toISOString().split('T')[0] });
+      setFormData({ vehicleType: 'light', amount: '', validFrom: new Date().toISOString().split('T')[0] });
     }
     setDialogOpen(true);
   };

@@ -58,7 +58,7 @@ export const LoginPage = () => {
           flexDirection: 'column',
           justifyContent: 'center',
           alignItems: 'center',
-          background: `linear-gradient(rgba(10, 25, 47, 0.7), rgba(10, 25, 47, 0.85)), url('https://images.unsplash.com/photo-1548340748-6d2b7d7da280?w=1920&q=80')`,
+          background: `linear-gradient(rgba(10, 25, 47, 0.7), rgba(10, 25, 47, 0.85)), url('https://upload.wikimedia.org/wikipedia/commons/e/e0/P%C3%A9age_autoroute_Maroc.jpg')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           p: 6,
@@ -248,32 +248,6 @@ export const LoginPage = () => {
               >
                 Créer un compte
               </Link>
-            </Typography>
-          </Box>
-
-          <Box sx={{ mt: 4, p: 2.5, bgcolor: '#f1f5f9', borderRadius: 2 }}>
-            <Typography variant="caption" color="text.secondary" display="block" gutterBottom sx={{ fontWeight: 600 }}>
-              Comptes de test:
-            </Typography>
-            <Typography variant="caption" component="div" sx={{ fontFamily: 'monospace', fontSize: '0.75rem' }}>
-              <Box component="span" sx={{ color: 'primary.main', fontWeight: 600 }}>traore@example.com</Box>
-              <Box component="span" sx={{ color: '#94a3b8' }}> / password123 </Box>
-              <Box component="span" sx={{ color: '#64748B', fontSize: '0.7rem' }}>(Particulier)</Box>
-            </Typography>
-            <Typography variant="caption" component="div" sx={{ fontFamily: 'monospace', fontSize: '0.75rem' }}>
-              <Box component="span" sx={{ color: 'info.main', fontWeight: 600 }}>youssif@example.com</Box>
-              <Box component="span" sx={{ color: '#94a3b8' }}> / password123 </Box>
-              <Box component="span" sx={{ color: '#64748B', fontSize: '0.7rem' }}>(Entreprise)</Box>
-            </Typography>
-            <Typography variant="caption" component="div" sx={{ fontFamily: 'monospace', fontSize: '0.75rem' }}>
-              <Box component="span" sx={{ color: 'warning.main', fontWeight: 600 }}>socrate@example.com</Box>
-              <Box component="span" sx={{ color: '#94a3b8' }}> / password123 </Box>
-              <Box component="span" sx={{ color: '#64748B', fontSize: '0.7rem' }}>(Gestionnaire)</Box>
-            </Typography>
-            <Typography variant="caption" component="div" sx={{ fontFamily: 'monospace', fontSize: '0.75rem' }}>
-              <Box component="span" sx={{ color: 'error.main', fontWeight: 600 }}>admin@example.com</Box>
-              <Box component="span" sx={{ color: '#94a3b8' }}> / password123 </Box>
-              <Box component="span" sx={{ color: '#64748B', fontSize: '0.7rem' }}>(Admin)</Box>
             </Typography>
           </Box>
         </Box>

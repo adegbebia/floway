@@ -414,10 +414,13 @@ export const MainLayout = () => {
         component="main"
         sx={{ 
           flexGrow: 1, 
-          p: 3.5, 
+          p: { xs: 2, md: 5, lg: 8 }, 
           width: { md: `calc(100% - ${DRAWER_WIDTH}px)` }, 
           mt: '72px',
-          minHeight: 'calc(100vh - 72px)'
+          minHeight: 'calc(100vh - 72px)',
+          display: 'flex',
+          flexDirection: 'column',
+          '& > *': { flex: 1 }
         }}
       >
         <Outlet />

@@ -64,6 +64,7 @@ export const WalletPage = () => {
         return;
       }
       await dispatch(recharge({ amount, method: rechargeData.method })).unwrap();
+      dispatch(fetchBalance());
       showSnackbar('Compte recharge avec succes', 'success');
       setRechargeDialogOpen(false);
       setRechargeData({ amount: '', method: 'card' });

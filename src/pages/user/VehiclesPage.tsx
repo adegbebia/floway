@@ -31,10 +31,14 @@ import { useSnackbar, Loading, EmptyState } from '@/components/common';
 const MAX_VEHICLES_USER = 10;
 
 const vehicleTypes = [
-  { value: 'car', label: 'Voiture' },
-  { value: 'truck', label: 'Camion' },
-  { value: 'motorcycle', label: 'Moto' },
-  { value: 'bus', label: 'Bus' },
+  { value: 'light', label: 'Véhicules légers' },
+  { value: 'minibus', label: 'Minibus (9 à 15 places)' },
+  { value: 'bus', label: 'Autocars et Bus' },
+  { value: 'truck_2', label: 'Poids lourds à 2 essieux' },
+  { value: 'truck_3', label: 'Poids lourds à 3 essieux' },
+  { value: 'truck_4_5', label: 'Poids lourds à 4 ou 5 essieux' },
+  { value: 'truck_6_7', label: 'Poids lourds à 6 ou 7 essieux' },
+  { value: 'truck_8_plus', label: 'Poids lourds à 8 essieux et plus' },
 ];
 
 export const VehiclesPage = () => {
@@ -48,7 +52,7 @@ export const VehiclesPage = () => {
   const [selectedVehicle, setSelectedVehicle] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     licensePlate: '',
-    vehicleType: 'car',
+    vehicleType: 'light',
   });
 
   useEffect(() => {
@@ -61,7 +65,7 @@ export const VehiclesPage = () => {
       setFormData({ licensePlate: vehicle.licensePlate, vehicleType: vehicle.vehicleType });
     } else {
       setSelectedVehicle(null);
-      setFormData({ licensePlate: '', vehicleType: 'car' });
+      setFormData({ licensePlate: '', vehicleType: 'light' });
     }
     setDialogOpen(true);
   };
@@ -69,7 +73,7 @@ export const VehiclesPage = () => {
   const handleCloseDialog = () => {
     setDialogOpen(false);
     setSelectedVehicle(null);
-    setFormData({ licensePlate: '', vehicleType: 'car' });
+    setFormData({ licensePlate: '', vehicleType: 'light' });
   };
 
   const handleSubmit = async () => {

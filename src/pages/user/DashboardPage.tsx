@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Box,
@@ -10,6 +10,10 @@ import {
   Avatar,
   Chip,
   alpha,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
 } from '@mui/material';
 import { 
   DirectionsCar, 
@@ -242,6 +246,7 @@ export const DashboardPage = () => {
   const { passages, isLoading: passagesLoading } = useAppSelector((state) => state.passages);
   const { vehicles, isLoading: vehiclesLoading } = useAppSelector((state) => state.vehicles);
   const { user } = useAppSelector((state) => state.auth);
+  const [helpDialogOpen, setHelpDialogOpen] = useState(false);
 
   useEffect(() => {
     dispatch(fetchBalance());
@@ -337,7 +342,7 @@ export const DashboardPage = () => {
         </Box>
       </Box>
 
-      <Box sx={{ px: { xs: 2, md: 4 } }}>
+      <Box sx={{ maxWidth: 2000, mx: 'auto' }}>
         <AccountStatusBanner
           balance={account?.balance || 0}
           trustCreditsRemaining={account?.trustCreditsRemaining || 0}
@@ -345,7 +350,7 @@ export const DashboardPage = () => {
         />
 
         <Loading isLoading={isLoading} error={null}>
-          <Grid container spacing={3} sx={{ mb: 4 }}>
+          <Grid container spacing={4} sx={{ mb: 6 }}>
             <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
               <StatCard
                 title="Solde disponible"
@@ -396,9 +401,6 @@ export const DashboardPage = () => {
                     <Box>
                       <Typography variant="h5" sx={{ fontWeight: 700, mb: 0.5, color: '#1E293B' }}>
                         Passages récents
-                      </Typography>
-                      <Typography variant="body2" sx={{ color: '#64748B' }}>
-                        {/* Vos {recentPassages.length} derniers passages aux péages */}
                       </Typography>
                     </Box>
                     <Button 
@@ -504,6 +506,7 @@ export const DashboardPage = () => {
                       <Button
                         variant="outlined"
                         fullWidth
+                        onClick={() => setHelpDialogOpen(true)}
                         sx={{
                           justifyContent: 'flex-start',
                           px: 2,
@@ -524,6 +527,7 @@ export const DashboardPage = () => {
                       <Button
                         variant="outlined"
                         fullWidth
+                        onClick={() => setHelpDialogOpen(true)}
                         sx={{
                           justifyContent: 'flex-start',
                           px: 2,
@@ -549,6 +553,30 @@ export const DashboardPage = () => {
           </Grid>
         </Loading>
       </Box>
+
+      <Dialog open={helpDialogOpen} onClose={() => setHelpDialogOpen(false)} maxWidth="sm" fullWidth>
+        <DialogTitle sx={{ fontWeight: 700 }}>Besoin d'aide ?</DialogTitle>
+        <DialogContent>
+          <Typography variant="subtitle1" sx={{ fontWeight: 600, mb: 1, mt: 2 }}>Comment recharger mon compte ?</Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            Allez dans la section "Portefeuille" et cliquez sur "Recharger". Vous pouvez payer par carte ou Mobile Money.
+          </Typography>
+          
+          <Typography variant="subtitle1" sx={{ fontWeight: 600, mb: 1 }}>Comment ajouter un véhicule ?</Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            Dans l'onglet "Véhicules", cliquez sur "Ajouter" et renseignez la plaque et le modèle de votre véhicule.
+          </Typography>
+
+          <Typography variant="subtitle1" sx={{ fontWeight: 600, mb: 1 }}>Contactez-nous</Typography>
+          <Typography variant="body2" color="text.secondary">
+            Email: support@flowway.com<br />
+            Téléphone: +221 33 000 00 00
+          </Typography>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setHelpDialogOpen(false)}>Fermer</Button>
+        </DialogActions>
+      </Dialog>
     </Box>
   );
 };
